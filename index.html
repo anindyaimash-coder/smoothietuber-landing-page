@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>SmoothieTuber</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothietuber</title>
 </head>
 <body>
 <x-dc>
@@ -13,19 +14,23 @@ body{margin:0;background:#FBF6EC}
 a{color:inherit;text-decoration:none}
 .btn{display:inline-block;padding:16px 32px;border-radius:999px;background:#F5917B;color:#2B2547;font-weight:700;min-height:20px}
 .btn:hover{background:#F27F67}
-.rv-hide{opacity:0;transform:translateY(32px)}
-.rv-hide.rv-in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+.rv-hide{opacity:1;transform:none}
+.rv-hide.rv-in{opacity:1;transform:none;transition:none}
 .rv-hide.rv-now{transition:none}
 @media (prefers-reduced-motion:reduce){.rv-hide{opacity:1;transform:none}}
 .card{background:#fff;border-radius:36px;padding:48px 40px;display:flex;flex-direction:column;gap:20px}
 
 .polaroid-frame {
+  appearance: none;
   position: relative;
   background: #FFFFFF;
   border: 3px solid #2B2547;
+  color: #2B2547;
   border-radius: 8px;
   box-shadow: 8px 8px 0px #F5917B;
   padding: 14px 14px 22px;
+  font: inherit;
+  text-align: left;
   transform: rotate(-2.5deg);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
   cursor: pointer;
@@ -38,21 +43,13 @@ a{color:inherit;text-decoration:none}
   box-shadow: 12px 12px 0px #F27F67;
 }
 .polaroid-window {
+  display: block;
   aspect-ratio: 1 / 1;
   background: linear-gradient(150deg, #A9BDF0 0%, #DCE6FB 100%);
   border: 2px solid #2B2547;
   border-radius: 4px;
   position: relative;
   overflow: visible;
-}
-@keyframes avatarFloat {
-  0%, 100% { transform: translateX(-50%) translateY(0px); }
-  50% { transform: translateX(-50%) translateY(-6px); }
-}
-@keyframes avatarGiggle {
-  0%, 100% { transform: translateX(-50%) translateY(-4px) rotate(0deg); }
-  25% { transform: translateX(-50%) translateY(-8px) rotate(-2deg); }
-  75% { transform: translateX(-50%) translateY(-7px) rotate(2deg); }
 }
 .avatar-pop-closed, .avatar-pop-open {
   position: absolute;
@@ -67,7 +64,6 @@ a{color:inherit;text-decoration:none}
 }
 .avatar-pop-closed {
   opacity: 1;
-  animation: avatarFloat 3.8s ease-in-out infinite;
 }
 .avatar-pop-open {
   opacity: 0;
@@ -77,14 +73,12 @@ a{color:inherit;text-decoration:none}
 }
 .polaroid-frame:hover .avatar-pop-open {
   opacity: 1;
-  animation: avatarGiggle 0.6s ease-in-out infinite;
 }
 .polaroid-frame.is-talking .avatar-pop-closed {
   opacity: 0;
 }
 .polaroid-frame.is-talking .avatar-pop-open {
   opacity: 1;
-  animation: avatarGiggle 0.4s ease-in-out infinite;
 }
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -111,21 +105,13 @@ a{color:inherit;text-decoration:none}
   box-shadow: 12px 12px 0px #F27F67;
 }
 .polaroid-window {
+  display: block;
   aspect-ratio: 1 / 1;
   background: linear-gradient(150deg, #A9BDF0 0%, #DCE6FB 100%);
   border: 2px solid #2B2547;
   border-radius: 4px;
   position: relative;
   overflow: visible;
-}
-@keyframes avatarFloat {
-  0%, 100% { transform: translateX(-50%) translateY(0px); }
-  50% { transform: translateX(-50%) translateY(-6px); }
-}
-@keyframes avatarGiggle {
-  0%, 100% { transform: translateX(-50%) translateY(-4px) rotate(0deg); }
-  25% { transform: translateX(-50%) translateY(-8px) rotate(-2deg); }
-  75% { transform: translateX(-50%) translateY(-7px) rotate(2deg); }
 }
 .avatar-pop-closed, .avatar-pop-open {
   position: absolute;
@@ -140,7 +126,6 @@ a{color:inherit;text-decoration:none}
 }
 .avatar-pop-closed {
   opacity: 1;
-  animation: avatarFloat 3.8s ease-in-out infinite;
 }
 .avatar-pop-open {
   opacity: 0;
@@ -150,60 +135,202 @@ a{color:inherit;text-decoration:none}
 }
 .polaroid-frame:hover .avatar-pop-open {
   opacity: 1;
-  animation: avatarGiggle 0.6s ease-in-out infinite;
 }
 .polaroid-frame.is-talking .avatar-pop-closed {
   opacity: 0;
 }
 .polaroid-frame.is-talking .avatar-pop-open {
   opacity: 1;
-  animation: avatarGiggle 0.4s ease-in-out infinite;
 }
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .tiktok-card { transition: transform 0.25s ease; flex: 0 0 250px; }
 .tiktok-card:hover { transform: translateY(-4px); }
 
+:root {
+  --color-ink: #2B2547;
+  --color-ink-deep: #1E1B2E;
+  --color-paper: #FBF6EC;
+  --color-white: #FFFFFF;
+  --color-blue: #A9BDF0;
+  --color-pink: #F7A9BA;
+  --color-coral: #F5917B;
+  --color-coral-hover: #F27F67;
+  --color-lime: #DEF7A0;
+  --color-yellow: #D8E55B;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); overflow-wrap: anywhere; }
+.page-content { font-family: 'DM Sans', sans-serif; }
+html:lang(ja) .page-content { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+html:lang(zh) .page-content { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+html:lang(ja) .page-content h1, html:lang(ja) .page-content h2, html:lang(ja) .page-content h3 { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif !important; }
+html:lang(zh) .page-content h1, html:lang(zh) .page-content h2, html:lang(zh) .page-content h3 { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important; }
+img, svg { max-width: 100%; }
+img[src="assets/logo.png"], img[src="assets/anin-closed.png"], img[src="assets/anin-open.png"] { aspect-ratio: 900 / 994; }
+img[src="assets/wm.svg"] { aspect-ratio: 620 / 115; }
+img[src="assets/mon.png"] { aspect-ratio: 1078 / 615; }
+img[src="assets/ph916.png"] { aspect-ratio: 603 / 1072; }
+img[src="assets/sq.png"] { aspect-ratio: 1; }
+img[src="assets/illustrator-meoow.jpg"], img[src="assets/illustrator-gutnaait.jpg"] { aspect-ratio: 1024 / 723; }
+img[src="assets/tiktok-1.jpg"], img[src="assets/tiktok-4.jpg"] { aspect-ratio: 3 / 4; }
+img[src="assets/tiktok-2.jpg"], img[src="assets/tiktok-3.jpg"] { aspect-ratio: 9 / 16; }
+img[src="assets/tiktok-5.jpg"] { aspect-ratio: 1269 / 1772; }
+a, button, summary, [role="button"] { cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--color-ink) !important;
+  outline-offset: 3px !important;
+}
+a:not(.btn):hover, summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+:disabled { cursor: not-allowed; }
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.site-header { padding: 16px clamp(20px, 4vw, 48px) !important; }
+.site-nav { gap: clamp(8px, 2vw, 24px) !important; }
+.site-nav { order: 2; }
+.language-switcher {
+  order: 3;
+  width: 72px;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: 700 14px 'DM Sans', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+}
+.language-switcher:focus-visible { outline: 3px solid var(--color-ink) !important; outline-offset: 3px !important; }
+.language-switcher:hover { background: var(--color-blue); }
+.language-switcher:active { background: var(--color-pink); transform: translateY(1px); }
+.site-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 10px; }
+.site-nav a:hover, a.btn:hover { filter: brightness(.94); }
+a.btn:hover { transform: translateY(-2px); }
+button:hover { filter: brightness(.94) !important; transform: translateY(-1px) !important; outline: 2px solid var(--color-ink) !important; outline-offset: 2px !important; }
+.site-nav a:active, a.btn:active { transform: translateY(1px); }
+button:active { transform: translateY(1px) !important; }
+.hero-section {
+  padding: clamp(56px, 10vw, 140px) clamp(20px, 4vw, 48px) clamp(64px, 11vw, 160px) !important;
+  gap: clamp(36px, 7vw, 96px) !important;
+}
+.hero-copy, .hero-visual { min-width: 0; }
+.hero-title { font-size: clamp(42px, 7vw, 64px) !important; }
+#fitur > div > div:last-child {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+}
+#fitur svg { stroke: var(--color-ink); }
+#unggulan svg { stroke: var(--color-ink); }
+#layar > div:last-child {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+}
+.faq-item {
+  background: var(--color-white);
+  border: 2px solid var(--color-ink);
+  border-radius: 20px;
+  padding: 20px 24px;
+}
+.faq-item summary { font-weight: 700; }
+.faq-item p { margin: 14px 0 0; }
+#illustrator a[aria-label] { min-width: 44px; min-height: 44px; }
+button { min-width: 44px; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #tiktokCarousel { scroll-behavior: auto !important; }
+  .rv-hide { opacity: 1; transform: none; }
+  .avatar-pop-closed, .avatar-pop-open { transition: none !important; }
+  .polaroid-frame, .tiktok-card { transition: none !important; }
+  .polaroid-frame:hover, .tiktok-card:hover, a:hover, button:hover, a:active, button:active { transform: none !important; }
+}
+
+@media (max-width: 767px) {
+  .site-header { justify-content: space-between !important; }
+  .language-switcher { order: 1; margin-left: auto; }
+  .site-nav { order: 2; flex: 0 0 100%; width: 100%; justify-content: center; gap: 4px !important; }
+  .site-nav a { padding-inline: 8px; }
+  .hero-copy { flex-basis: 100% !important; gap: 24px !important; }
+  .hero-visual { flex-basis: 100% !important; }
+  .hero-visual > div:first-child { padding: 24px 24px 72px !important; }
+  #fitur, #unggulan, #layar, #cara, #faq, #illustrator, #creator, #tiktok-videos {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  #fitur { padding-top: 72px !important; padding-bottom: 72px !important; }
+  #fitur > div { gap: 40px !important; }
+  #unggulan { padding-top: 80px !important; }
+  #unggulan > .reveal { padding: 32px 24px !important; gap: 32px !important; border-radius: 32px !important; }
+  #unggulan > .reveal > div { flex-basis: 100% !important; min-width: 0; }
+  #unggulan > .reveal > div:nth-child(2) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)) !important; }
+  #layar { padding-top: 80px !important; }
+  #layar > div:last-child { gap: 20px !important; }
+  #layar > div:last-child > div { padding: 32px 24px !important; border-radius: 32px !important; }
+  #cara { padding-top: 80px !important; padding-bottom: 80px !important; gap: 40px !important; }
+  #illustrator { padding-bottom: 80px !important; }
+  #creator { gap: 36px !important; }
+  #creator > div { flex-basis: 100% !important; min-width: 0; }
+  #tiktok-videos { padding-bottom: 80px !important; }
+  #tiktok-videos > div > div:last-child { flex-wrap: wrap; gap: 12px; }
+  #tiktok-videos > div > div:last-child a { overflow-wrap: anywhere; }
+  #beta, #artvoice-promo { padding-left: 20px !important; padding-right: 20px !important; }
+  #beta { padding-bottom: 80px !important; }
+  #beta .reveal { padding: 48px 24px !important; border-radius: 32px !important; }
+  #artvoice-promo { padding-bottom: 80px !important; }
+  #artvoice-promo .reveal { padding: 28px 24px !important; }
+  #artvoice-promo .btn { white-space: normal !important; }
+  .site-footer { padding: 64px 20px 32px !important; }
+  .site-footer > div > div:first-child > div { min-width: 0; }
+}
+
 </style>
 </helmet>
-<div style="font-family:'DM Sans',sans-serif;color:#2B2547;line-height:1.7;font-size:18px">
+<div class="page-content" style="color:#2B2547;line-height:1.7;font-size:18px">
 
-<div style="background:#A9BDF0;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
-<a href="#" style="display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:700;font-size:22px"><img src="assets/logo.png" alt="Logo SmoothieTuber" style="height:48px;width:auto;display:block"><img src="assets/wm.svg" alt="SmoothieTuber" style="height:34px;width:auto;display:block"></a>
-<div style="display:flex;gap:40px;align-items:center;flex-wrap:wrap;font-weight:500;font-size:16px">
+<header id="top" class="site-header" style="background:#A9BDF0;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+<a href="#top" style="display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:700;font-size:22px"><img src="assets/logo.png" alt="Logo Smoothietuber" style="height:48px;width:auto;display:block"><img src="assets/wm.svg" alt="Smoothietuber" style="height:34px;width:auto;display:block"></a>
+<nav class="site-nav" aria-label="Navigasi utama" style="display:flex;gap:40px;align-items:center;flex-wrap:wrap;font-weight:500;font-size:16px">
 <a href="#fitur">Fitur</a><a href="#layar">Tampilan</a><a href="#cara">Cara kerja</a><a href="https://lynk.id/ukiran_anin/7en7elvy17k6" target="_blank" rel="noopener" style="font-weight:700;background:#fff;color:#2B2547;padding:6px 16px;border-radius:999px">ArtVoice</a>
-</div>
-</div>
+</nav>
+<select id="languageSwitcher" class="language-switcher" aria-label="Pilih bahasa: ID Indonesia, EN English, JA Japanese, ZH Chinese">
+<option value="id">ID</option><option value="en">EN</option><option value="ja">JA</option><option value="zh">ZH</option>
+</select>
+</header>
 
-<div style="max-width:1160px;margin:0 auto;padding:140px 48px 160px;display:flex;flex-wrap:wrap;gap:96px;align-items:center;justify-content:center">
-<div class="reveal" style="flex:1 1 400px;display:flex;flex-direction:column;gap:36px">
-<span style="align-self: flex-start; padding: 8px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: .06em; background-color: #def7a0">PNGTUBER 2D • KINI HADIR VERSI MOBILE</span>
-<h1 style="margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:64px;line-height:1.25">Avatar gambarmu, <span style="background:linear-gradient(transparent 58%,#D8E55B 58%,#D8E55B 92%,transparent 92%);padding:0 8px">hidup</span> saat kamu bicara.</h1>
-<p style="margin:0;max-width:520px">Ingin bikin konten faceless atau live streaming tanpa software animasi yang ribet? SmoothieTuber mengubah gambarmu jadi avatar 2D yang bergerak alami mengikuti suara. Kini hadir versi mobile yang ringan di browser HP/PC, dengan hasil rekaman yang ramah editing di CapCut atau editor video favoritmu di HP!</p>
+<main id="main-content">
+<section id="hero" class="hero-section" style="max-width:1160px;margin:0 auto;padding:140px 48px 160px;display:flex;flex-wrap:wrap;gap:96px;align-items:center;justify-content:center">
+<div class="reveal hero-copy" style="flex:1 1 400px;display:flex;flex-direction:column;gap:36px">
+<h1 class="hero-title" style="margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:64px;line-height:1.15">2D PNGTuber Studio untuk HP, tablet, dan PC.</h1>
+<p style="margin:0;max-width:560px">Bikin avatar bicara dan berekspresi tanpa ribet. Smoothietuber berjalan di browser, jadi kamu bisa mulai membuat konten faceless dari perangkat yang kamu pakai.</p>
 <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
-<a class="btn" href="https://smoothietuber-trial.netlify.app/" target="_blank" rel="noopener">Coba Trial Sekarang!</a>
-<a href="#cara" style="font-weight:700;border-bottom:2px solid #A9BDF0">Lihat cara kerjanya</a>
+<a class="btn" href="https://lynk.id/ukiran_anin" target="_blank" rel="noopener">Cek akses Smoothietuber di Lynk.id</a>
+<a href="#cara" style="min-height:44px;display:inline-flex;align-items:center;font-weight:700;border-bottom:2px solid #A9BDF0">Lihat cara pakainya</a>
 </div>
 </div>
 
-<div class="reveal" data-delay="200" style="flex:1 1 400px;max-width:560px;position:relative;padding:0 0 64px 0">
+<div class="reveal hero-visual" data-delay="200" style="flex:1 1 400px;max-width:560px;position:relative;padding:0 0 64px 0">
 <div style="background:#F7A9BA;border-radius:48px;padding:48px 48px 96px">
-<div style="border:10px solid #2B2547;border-radius:16px;overflow:hidden;background:#FBF6EC"><img src="assets/mon.png" alt="Tampilan SmoothieTuber di layar monitor" style="display:block;width:100%;height:auto"></div>
+<div style="border:10px solid #2B2547;border-radius:16px;overflow:hidden;background:#FBF6EC"><img src="assets/mon.png" alt="Tampilan Smoothietuber di layar monitor" fetchpriority="high" style="display:block;width:100%;height:auto"></div>
 <div style="width:64px;height:20px;background:#2B2547;margin:0 auto"></div>
 <div style="width:140px;height:8px;background:#2B2547;margin:0 auto;border-radius:999px"></div>
 </div>
-<div style="position:absolute;right:-8px;bottom:0;width:30%;min-width:120px"><div style="position:relative;background:#1E1B2E;padding:6px;border-radius:30px;box-shadow:0 12px 28px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div style="position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#FAF8F5"><img src="assets/ph916.png" alt="Tampilan SmoothieTuber di layar HP" style="display:block;width:100%;height:100%;object-fit:cover"><div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:28%;height:10px;border-radius:999px;background:#1E1B2E"></div></div></div></div>
+<div style="position:absolute;right:0;bottom:0;width:30%;min-width:120px"><div style="position:relative;background:#1E1B2E;padding:6px;border-radius:30px;box-shadow:0 12px 28px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div style="position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#FAF8F5"><img src="assets/ph916.png" alt="Tampilan Smoothietuber di layar HP" style="display:block;width:100%;height:100%;object-fit:cover"><div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:28%;height:10px;border-radius:999px;background:#1E1B2E"></div></div></div></div>
 </div>
-</div>
+</section>
 
-<div style="max-width:1160px;margin:0 auto;padding:0 48px 160px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start" id="tentang">
+<section style="max-width:1160px;margin:0 auto;padding:0 48px 160px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start" id="tentang">
 <div class="reveal" style="flex:1 1 380px;display:flex;flex-direction:column;gap:20px">
-<span style="align-self:flex-start;background:#A9BDF0;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Apa itu SmoothieTuber?</span>
+<span style="align-self:flex-start;background:#A9BDF0;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Apa itu Smoothietuber?</span>
 <h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.2;font-weight:700">PNGTuber 2D yang jalan langsung di browser.</h2>
 </div>
 <div class="reveal" data-delay="150" style="flex:1 1 380px;display:flex;flex-direction:column;gap:32px">
-<p style="margin:0">SmoothieTuber adalah web app untuk membuat avatar 2D yang bereaksi pada suara. Kamu cukup membawa gambar karaktermu. Saat kamu bicara, mulutnya ikut bergerak, dan kamu bisa berganti ekspresi kapan saja.</p>
-<p style="margin:0">Tidak perlu memasang aplikasi berat atau punya skill animasi. Kini hadir versi mobile yang ringan langsung di browser HP maupun PC, dengan hasil rekaman video yang ramah editing langsung di CapCut dan editor video lainnya di HP.</p>
+<p style="margin:0">Smoothietuber adalah studio PNGTuber berbasis browser. Avatar 2D-mu bereaksi pada suara, sementara ekspresi bisa diganti dengan hotkeys.</p>
+<p style="margin:0">Pakai Smoothietuber di HP, tablet, atau PC tanpa memasang software tambahan. Pilih bahasa antarmuka yang paling nyaman: Indonesia, English, 日本語, atau 中文.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <span style="background:#F7A9BA;padding:8px 20px;border-radius:999px;font-weight:700;font-size:15px">Tanpa instal</span>
 <span style="background:#D8E55B;padding:8px 20px;border-radius:999px;font-weight:700;font-size:15px">Tersedia Versi Mobile</span>
@@ -211,21 +338,22 @@ a{color:inherit;text-decoration:none}
 <span style="background:#A9BDF0;padding:8px 20px;border-radius:999px;font-weight:700;font-size:15px">Cocok untuk kreator faceless</span>
 </div>
 </div>
-</div>
+</section>
 
-<div style="padding:140px 48px;background-color:#DEF7A0" id="fitur">
+<section style="padding:140px 48px;background-color:#DEF7A0" id="fitur">
 <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:72px">
 <div class="reveal" style="display:flex;flex-direction:column;gap:20px;max-width:640px">
-<span style="align-self:flex-start;background:#F7A9BA;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Fitur</span>
-<h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Semua yang kamu perlu, tanpa menu yang ribet.</h2>
+<span style="align-self:flex-start;background:#F7A9BA;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Fitur utama</span>
+<h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Fokus bikin konten, bukan utak-atik software.</h2>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
-<div class="card reveal" data-delay="0"><div style="width:56px;height:56px;border-radius:20px;background:#F7A9BA;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon mikrofon"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path><path d="M9 21h6"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Reaktif suara</h3><p style="margin:0">Mulut avatar terbuka dan tertutup mengikuti volume mikrofonmu. Atur penguat, ambang batas, dan waktu tahan sampai pas.</p></div>
-<div class="card reveal" data-delay="150"><div style="width:56px;height:56px;border-radius:20px;background:#A9BDF0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon wajah"><circle cx="12" cy="12" r="9"></circle><path d="M9 9.8v.8"></path><path d="M15 9.8v.8"></path><path d="M8.5 14.2c1 1.7 2.1 2.4 3.5 2.4s2.5-.7 3.5-2.4"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Banyak emosi</h3><p style="margin:0">Buat ekspresi sebanyak yang kamu mau, lalu ganti seketika dengan tombol pintas. Mata berkedip otomatis supaya terasa hidup.</p></div>
-<div class="card reveal" data-delay="300"><div style="width:56px;height:56px;border-radius:20px;background:#F5917B;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon monitor dan HP"><rect x="2" y="5" width="14" height="10" rx="1.8"></rect><path d="M9 15v4"></path><path d="M6 19h6"></path><rect x="17.5" y="9" width="4.5" height="10" rx="1.5"></rect><path d="M19 16.8h1.5"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Ekspor video ramah HP</h3><p style="margin:0">Rekam langsung di browser HP atau PC ke format MP4 siap pakai. Hasil rekaman mulus, ringan, dan langsung kompatibel untuk diedit di CapCut atau editor video apa pun di HP.</p></div>
+<div class="card reveal" data-delay="0"><div style="width:56px;height:56px;border-radius:20px;background:#F7A9BA;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="11" rx="1.8"></rect><path d="M7 19h5M9.5 15v4"></path><rect x="18" y="8" width="3" height="10" rx="1"></rect></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">HP, tablet, atau PC</h3><p style="margin:0">Buka di browser perangkatmu dan mulai bikin konten tanpa memasang software tambahan.</p></div>
+<div class="card reveal" data-delay="100"><div style="width:56px;height:56px;border-radius:20px;background:#A9BDF0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14c1 1.5 2.3 2.2 4 2.2s3-.7 4-2.2M9 9.5v1M15 9.5v1"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Ekspresi dan hotkeys</h3><p style="margin:0">Atur ekspresi avatar, lalu ganti ekspresi dengan hotkeys saat bicara atau live.</p></div>
+<div class="card reveal" data-delay="200"><div style="width:56px;height:56px;border-radius:20px;background:#F5917B;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 9h10M7 13h5"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Green Screen dan PiP</h3><p style="margin:0">Pilih mode Green Screen atau tampilkan avatar sebagai overlay picture-in-picture (PiP).</p></div>
+<div class="card reveal" data-delay="300"><div style="width:56px;height:56px;border-radius:20px;background:#DEF7A0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4zM8 21h8M12 17v4"></path><path d="M8 9h3M8 13h8"></path></svg></div><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">Dukungan 4 bahasa</h3><p style="margin:0">Gunakan antarmuka dalam Bahasa Indonesia, English, 日本語, atau 中文.</p></div>
 </div>
 </div>
-</div>
+</section>
 
 <div style="max-width:1160px;margin:0 auto;padding:160px 48px 0" id="unggulan">
 <div class="reveal" style="background:#F7A9BA;border-radius:56px;padding:80px 56px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
@@ -236,17 +364,17 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="flex:1 1 340px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
 <div style="background:#fff;border-radius:36px;padding:36px 32px;display:flex;flex-direction:column;gap:16px">
-<div style="width:56px;height:56px;border-radius:20px;background:#A9BDF0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon background"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div>
+<div style="width:56px;height:56px;border-radius:20px;background:#A9BDF0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon background"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div>
 <h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Dengan background</h3>
 <p style="margin:0;font-size:16px">Unggah foto atau gambar dari galerimu, lalu pasang sebagai latar belakang avatarmu.</p>
 </div>
 <div style="background:#fff;border-radius:36px;padding:36px 32px;display:flex;flex-direction:column;gap:16px">
-<div style="width:56px;height:56px;border-radius:20px;background:#F5917B;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon kamera"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+<div style="width:56px;height:56px;border-radius:20px;background:#F5917B;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon kamera"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
 <h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Dengan kamera</h3>
 <p style="margin:0;font-size:16px">Rekam avatarmu bersama tampilan kamera dalam satu video.</p>
 </div>
 <div style="grid-column:1/-1;background:#fff;border-radius:36px;padding:36px 32px;display:flex;flex-direction:column;gap:16px">
-<div style="width:56px;height:56px;border-radius:20px;background:#F7A9BA;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon rekaman suara"><path d="M5 10v4"/><path d="M9 7v10"/><path d="M13 4v16"/><path d="M17 8v8"/><path d="M21 11v2"/></svg></div>
+<div style="width:56px;height:56px;border-radius:20px;background:#F7A9BA;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ikon rekaman suara"><path d="M5 10v4"/><path d="M9 7v10"/><path d="M13 4v16"/><path d="M17 8v8"/><path d="M21 11v2"/></svg></div>
 <h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Dengan audio MP3 atau WAV</h3>
 <p style="margin:0;font-size:16px">Import file MP3 atau WAV, lalu fokus main ekspresi dengan hotkeys saat suara diputar dan direkam.</p>
 </div>
@@ -261,39 +389,51 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:stretch">
 <div class="reveal" data-delay="0" style="background:#F7A9BA;border-radius:44px;padding:56px 40px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:40px">
-<div style="position:relative;width:200px;background:#1E1B2E;padding:8px;border-radius:40px;box-shadow:0 16px 32px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div style="position:relative;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#FAF8F5"><img src="assets/ph916.png" alt="SmoothieTuber di layar HP" style="display:block;width:100%;height:100%;object-fit:cover"><div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:28%;height:14px;border-radius:999px;background:#1E1B2E"></div></div></div>
+<div style="position:relative;width:200px;background:#1E1B2E;padding:8px;border-radius:40px;box-shadow:0 16px 32px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div style="position:relative;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#FAF8F5"><img src="assets/ph916.png" alt="Smoothietuber di layar HP" style="display:block;width:100%;height:100%;object-fit:cover"><div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:28%;height:14px;border-radius:999px;background:#1E1B2E"></div></div></div>
 <div style="text-align:center"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">HP, 9:16</h3><p style="margin:8px 0 0;font-size:16px">Untuk TikTok, Reels, dan Shorts. Ramah editing di CapCut HP.</p></div>
 </div>
 <div class="reveal" data-delay="150" style="background:#A9BDF0;border-radius:44px;padding:56px 40px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:40px">
-<div style="flex:1;width:100%;display:flex;align-items:center;justify-content:center"><div style="width:100%;max-width:360px"><div style="border:10px solid #2B2547;border-radius:16px;overflow:hidden;background:#FBF6EC"><img src="assets/mon.png" alt="SmoothieTuber di layar monitor" style="display:block;width:100%;height:auto"></div>
+<div style="flex:1;width:100%;display:flex;align-items:center;justify-content:center"><div style="width:100%;max-width:360px"><div style="border:10px solid #2B2547;border-radius:16px;overflow:hidden;background:#FBF6EC"><img src="assets/mon.png" alt="Smoothietuber di layar monitor" style="display:block;width:100%;height:auto"></div>
 <div style="width:64px;height:20px;background:#2B2547;margin:0 auto"></div><div style="width:140px;height:8px;background:#2B2547;margin:0 auto;border-radius:999px"></div></div></div>
 <div style="text-align:center"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Monitor, 16:9</h3><p style="margin:8px 0 0;font-size:16px">Untuk YouTube dan OBS.</p></div>
 </div>
 <div class="reveal" data-delay="300" style="border-radius: 44px; padding: 56px 40px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px; background-color: #def7a0">
-<div style="position:relative;width:200px;background:#1E1B2E;padding:8px;border-radius:40px;box-shadow:0 16px 32px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div role="img" aria-label="Ilustrasi tampilan feed media sosial di HP" style="position:relative;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column"><div style="height:34px;flex:none"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px"><div style="width:70px;height:12px;border-radius:12px;background:#CFCBD8"></div><div style="display:flex;gap:10px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"></path><path d="M10 14L21 4"></path></svg></div></div><div style="display:flex;gap:6px;padding:10px 12px"><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #F7A9BA"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:2px 12px 6px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:none;width:20px;height:20px;border-radius:50%;background:#D8D4E3"></div><div style="width:46px;height:8px;border-radius:8px;background:#CFCBD8"></div></div><div style="display:flex;gap:2px"><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div></div></div><img src="assets/sq.png" alt="Avatar SmoothieTuber dalam postingan feed" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover"><div style="display:flex;justify-content:space-between;padding:8px 12px 6px"><div style="display:flex;gap:10px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1-3.6A8 8 0 0 1 4 12z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"></path><path d="M10 14L21 4"></path></svg></div><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg></div><div style="display:flex;flex-direction:column;gap:5px;padding:0 12px"><div style="width:80px;height:7px;border-radius:7px;background:#CFCBD8"></div><div style="width:140px;height:7px;border-radius:7px;background:#E4E1EC"></div></div><div style="margin-top:auto;border-top:1px solid #ECE9F3;display:flex;justify-content:space-between;padding:8px 14px 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M16 16l4 4"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M12 8.5v7M8.5 12h7"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M10 9l5 3-5 3z"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="10" r="2.5"></circle><path d="M7.5 17c1-2 2.5-3 4.5-3s3.5 1 4.500 3"></path></svg></div><div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:28%;height:14px;border-radius:999px;background:#1E1B2E"></div></div></div>
+<div style="position:relative;width:200px;background:#1E1B2E;padding:8px;border-radius:40px;box-shadow:0 16px 32px rgba(43,37,71,.25)"><div style="position:absolute;left:-3px;top:20%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;left:-3px;top:29%;width:3px;height:7%;background:#1E1B2E;border-radius:2px"></div><div style="position:absolute;right:-3px;top:24%;width:3px;height:11%;background:#1E1B2E;border-radius:2px"></div><div role="img" aria-label="Ilustrasi tampilan feed media sosial di HP" style="position:relative;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column"><div style="height:34px;flex:none"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px"><div style="width:70px;height:12px;border-radius:12px;background:#CFCBD8"></div><div style="display:flex;gap:10px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"></path><path d="M10 14L21 4"></path></svg></div></div><div style="display:flex;gap:6px;padding:10px 12px"><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #F7A9BA"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div><div style="flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;padding:2px;border:2px solid #DAD6E4"><div style="width:100%;height:100%;border-radius:50%;background:#ECE9F3"></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:2px 12px 6px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:none;width:20px;height:20px;border-radius:50%;background:#D8D4E3"></div><div style="width:46px;height:8px;border-radius:8px;background:#CFCBD8"></div></div><div style="display:flex;gap:2px"><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div><div style="width:3px;height:3px;border-radius:50%;background:#8D88A3"></div></div></div><img src="assets/sq.png" alt="Avatar Smoothietuber dalam postingan feed" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover"><div style="display:flex;justify-content:space-between;padding:8px 12px 6px"><div style="display:flex;gap:10px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1-3.6A8 8 0 0 1 4 12z"></path></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"></path><path d="M10 14L21 4"></path></svg></div><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg></div><div style="display:flex;flex-direction:column;gap:5px;padding:0 12px"><div style="width:80px;height:7px;border-radius:7px;background:#CFCBD8"></div><div style="width:140px;height:7px;border-radius:7px;background:#E4E1EC"></div></div><div style="margin-top:auto;border-top:1px solid #ECE9F3;display:flex;justify-content:space-between;padding:8px 14px 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M16 16l4 4"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M12 8.5v7M8.5 12h7"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M10 9l5 3-5 3z"></path></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8D88A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="10" r="2.5"></circle><path d="M7.5 17c1-2 2.5-3 4.5-3s3.5 1 4.500 3"></path></svg></div><div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:28%;height:14px;border-radius:999px;background:#1E1B2E"></div></div></div>
 <div style="text-align:center"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Feed, 1:1</h3><p style="margin:8px 0 0;font-size:16px">Untuk postingan persegi di feed.</p></div>
 </div>
 </div>
 </div>
 
-<div style="max-width:1160px;margin:0 auto;padding:160px 48px;display:flex;flex-direction:column;gap:80px" id="cara">
+<section style="max-width:1160px;margin:0 auto;padding:160px 48px;display:flex;flex-direction:column;gap:80px" id="cara">
 <div class="reveal" style="display:flex;flex-direction:column;gap:20px;max-width:640px">
 <span style="align-self:flex-start;background:#A9BDF0;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Cara kerja</span>
-<h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Empat langkah, langsung jadi.</h2>
+<h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Mulai pakai dalam 3 langkah.</h2>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px">
-<div class="reveal" data-delay="0" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#F7A9BA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">1</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Masukkan kode akses</h3><p style="margin:0">Setelah pembayaran, masukkan kode aksesmu di aplikasi.</p></div>
-<div class="reveal" data-delay="150" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#F5917B;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">2</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Unggah avatarmu</h3><p style="margin:0">Masukkan gambar avatar untuk mulut tertutup, terbuka, dan berkedip.</p></div>
-<div class="reveal" data-delay="300" style="display:flex;flex-direction:column;gap:16px"><span style="width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces',serif; font-weight: 700; font-size: 24px; background-color: #def7a0">3</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Kalibrasi suara</h3><p style="margin:0">Nyalakan mikrofon dan atur sensitivitas sampai avatar merespons natural.</p></div>
-<div class="reveal" data-delay="450" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#A9BDF0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">4</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Siaran langsung atau rekam</h3><p style="margin:0">Tampilkan avatarmu di livestream atau rekam video vertikal langsung di HP. Hasil video siap diedit di CapCut atau editor video favoritmu.</p></div>
+<div class="reveal" data-delay="0" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#F7A9BA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">1</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Buka link bio</h3><p style="margin:0">Cek informasi akses Smoothietuber lewat Lynk.id.</p></div>
+<div class="reveal" data-delay="120" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#F5917B;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">2</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Siapkan avatar</h3><p style="margin:0">Masukkan gambar avatar, atur ekspresi dan hotkeys, lalu pilih Green Screen atau overlay PiP.</p></div>
+<div class="reveal" data-delay="240" style="display:flex;flex-direction:column;gap:16px"><span style="width:56px;height:56px;border-radius:50%;background:#A9BDF0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px">3</span><h3 style="margin:0;font-family:'Fraunces',serif;font-size:24px">Bicara dan mulai berkarya</h3><p style="margin:0">Nyalakan mikrofon, lalu gunakan avatar saat live atau merekam konten.</p></div>
 </div>
-</div>
+</section>
 
-<div style="max-width:1160px;margin:0 auto;padding:0 48px 160px;display:flex;flex-direction:column;gap:64px" id="illustrator">
+<section id="faq" style="max-width:1160px;margin:0 auto;padding:0 48px 120px;display:flex;flex-direction:column;gap:36px">
+<div class="reveal" style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="align-self:flex-start;background:#F7A9BA;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">FAQ</span>
+<h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Pertanyaan sebelum mulai</h2>
+</div>
+<div style="display:grid;gap:16px">
+<details class="faq-item"><summary>Apakah Smoothietuber bisa dipakai di HP, tablet, dan PC?</summary><p>Ya. Buka Smoothietuber lewat browser di HP, tablet, atau PC.</p></details>
+<details class="faq-item"><summary>Perlu pengalaman bikin avatar atau animasi?</summary><p>Tidak perlu. Siapkan gambar avatar, unggah, lalu atur ekspresi dan hotkeys yang ingin dipakai.</p></details>
+<details class="faq-item"><summary>Apa bedanya Green Screen dan overlay PiP?</summary><p>Green Screen menampilkan avatar di atas latar yang bisa dihilangkan saat editing. Overlay picture-in-picture (PiP) menempatkan avatar sebagai lapisan kecil di atas konten lain.</p></details>
+<details class="faq-item"><summary>Bahasa apa saja yang tersedia?</summary><p>Antarmuka tersedia dalam Bahasa Indonesia, English, 日本語, dan 中文.</p></details>
+</div>
+</section>
+
+<section style="max-width:1160px;margin:0 auto;padding:0 48px 160px;display:flex;flex-direction:column;gap:64px" id="illustrator">
 <div class="reveal" style="display:flex;flex-direction:column;gap:20px;max-width:680px">
 <span style="align-self:flex-start;background:#F7A9BA;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Desain avatar</span>
 <h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Bingung belum punya desain avatar?</h2>
-<p style="margin:0">Komisi avatar ke salah satu illustrator di bawah ini, lalu hidupkan langsung di SmoothieTuber.</p>
+<p style="margin:0">Komisi avatar ke salah satu illustrator di bawah ini, lalu hidupkan langsung di Smoothietuber.</p>
 </div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:64px;width:100%">
 <div class="reveal" data-delay="0" style="width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
@@ -349,115 +489,95 @@ a{color:inherit;text-decoration:none}
 </div>
 </div>
 </div>
-</div>
+</section>
 
 
 <div style="max-width:1160px;margin:0 auto;padding:0 48px 120px;display:flex;flex-wrap:wrap;gap:72px;align-items:center" id="creator">
-  <!-- Avatar Box: BLUE BACKGROUND (#A9BDF0), NOT GREEN (#D8E55B)! -->
   <div class="reveal" style="flex:1 1 320px;max-width:440px;background:#A9BDF0;border-radius:56px;padding:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(43,37,71,0.08)">
-    <div id="polaroidBox" class="polaroid-frame" onclick="triggerTalking()">
-      <div class="polaroid-window">
+    <button id="polaroidBox" type="button" class="polaroid-frame" aria-label="Ubah pose avatar Anin" onclick="triggerTalking()">
+      <span class="polaroid-window">
         <img src="assets/anin-closed.png" alt="Avatar Anin Menggambar" class="avatar-pop-closed">
         <img src="assets/anin-open.png" alt="Avatar Anin Berbicara" class="avatar-pop-open">
         <svg viewBox="0 0 300 95" class="desk-workstation-svg" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:-2%;width:104%;bottom:-14px;z-index:4;pointer-events:none">
-  <!-- SILUET MEJA KERJA DI BAWAH IPAD (Solid Dark #2B2547) -->
   <rect x="0" y="65" width="300" height="32" rx="2" fill="#2B2547"/>
 
-  <!-- SILUET MIKROFON MEJA LEBIH BESAR & PROPORSIONAL (Kiri) -->
   <g class="desk-prop-mic">
-    <!-- Stand Base -->
     <ellipse cx="44" cy="66" rx="20" ry="5.5" fill="#2B2547"/>
-    <!-- Pole / Stem -->
     <rect x="41.5" y="38" width="5" height="28" rx="2" fill="#2B2547"/>
-    <!-- Yoke U-Mount -->
     <path d="M 26 32 C 26 50 62 50 62 32" fill="none" stroke="#2B2547" stroke-width="4.5" stroke-linecap="round"/>
-    <!-- Mic Capsule angled slightly toward Anin -->
     <g transform="rotate(8 44 24)">
       <rect x="32" y="6" width="24" height="36" rx="12" fill="#2B2547"/>
-      <!-- Silhouette grille line -->
       <line x1="34" y1="21" x2="54" y2="21" stroke="#A9BDF0" stroke-width="1.8" stroke-linecap="round"/>
     </g>
   </g>
 
-  <!-- SILUET SMARTPHONE DI TRIPOD MEJA LEBIH BESAR & JELAS (Kanan) -->
   <g class="desk-prop-phone">
-    <!-- Tripod Legs -->
     <line x1="262" y1="46" x2="238" y2="68" stroke="#2B2547" stroke-width="4" stroke-linecap="round"/>
     <line x1="262" y1="46" x2="262" y2="70" stroke="#2B2547" stroke-width="4" stroke-linecap="round"/>
     <line x1="262" y1="46" x2="286" y2="68" stroke="#2B2547" stroke-width="4" stroke-linecap="round"/>
-    <!-- Rubber feet -->
     <circle cx="238" cy="68" r="2.5" fill="#2B2547"/>
     <circle cx="262" cy="70" r="2.5" fill="#2B2547"/>
     <circle cx="286" cy="68" r="2.5" fill="#2B2547"/>
-    <!-- Tripod Head Mount & Clamp -->
     <rect x="259.5" y="36" width="5" height="12" rx="2" fill="#2B2547"/>
     <rect x="249" y="32" width="26" height="6" rx="2" fill="#2B2547"/>
-    <!-- Phone Silhouette tilted slightly toward Anin -->
     <g transform="rotate(-6 262 18)">
       <rect x="248" y="-4" width="28" height="48" rx="6" fill="#2B2547"/>
-      <!-- Subtle screen slit -->
       <rect x="251" y="-1" width="22" height="40" rx="3.5" fill="#A9BDF0" opacity="0.22"/>
-      <!-- Dynamic island camera pill -->
       <rect x="259" y="2" width="6" height="2.2" rx="1.1" fill="#2B2547"/>
     </g>
   </g>
 </svg>
-      </div>
-    </div>
+      </span>
+    </button>
   </div>
 
-  <!-- Text Column -->
   <div class="reveal" data-delay="150" style="flex:1 1 380px;display:flex;flex-direction:column;gap:24px">
     <span style="align-self:flex-start;background:#F7A9BA;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">About the creator</span>
     <h2 style="margin:0;font-family:'Fraunces',serif;font-size:48px;line-height:1.15;font-weight:700">Halo, saya Anin (Ukiran Anin)!</h2>
     <p style="margin:0;font-weight:700">Children's Book Illustrator &amp; Voice Over Creator</p>
     <p style="margin:0">Saya suka bikin konten bercerita, tapi alergi banget tampil di depan kamera. Dulu saya capek sama aplikasi avatar yang berat, sering gagal instal, dan bikin laptop panas kayak kompor.</p>
-    <p style="margin:0">SmoothieTuber lahir dari keresahan saya sendiri: pengen punya karakter yang geraknya lembut, estetik, dan hidup ngikutin suara. Cukup buka browser di PC atau HP, tanpa instal apa pun.</p>
+    <p style="margin:0">Smoothietuber lahir dari keresahan saya sendiri: pengen punya karakter yang geraknya lembut, estetik, dan hidup ngikutin suara. Cukup buka browser di PC atau HP, tanpa instal apa pun.</p>
     <p style="margin:0">Awalnya cuma buat saya pakai sendiri. Sekarang saya bagi buat kamu, sesama ilustrator dan kreator yang pengen karyanya lebih bernyawa.</p>
   </div>
 </div>
 
-<!-- DERETAN VIDEO TIKTOK -->
 <div style="max-width:1160px;margin:0 auto;padding:0 48px 140px" id="tiktok-videos">
   <div class="reveal" style="display:flex;flex-direction:column;gap:24px">
 
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
       <div style="max-width:640px;display:flex;flex-direction:column;gap:12px">
-        <span style="align-self:flex-start;background:#DEF7A0;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Konten nyata dengan SmoothieTuber</span>
+        <span style="align-self:flex-start;background:#DEF7A0;padding:6px 20px;border-radius:999px;font-weight:700;font-size:14px">Konten nyata dengan Smoothietuber</span>
         <h2 style="margin:0;font-family:'Fraunces',serif;font-size:40px;line-height:1.15;font-weight:700">Lihat aksinya langsung di TikTok @ukiran_anin</h2>
         <p style="margin:0;font-size:16px">Avatar 2D bergerak dan bereaksi langsung mengikuti suara rekaman. Klik salah satu video di bawah untuk menonton langsung di TikTok!</p>
       </div>
       <div style="display:flex;gap:10px">
-        <button onclick="scrollTikTok(-1)" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#FAF6EE;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:2px 2px 0 #2B2547">❮</button>
-        <button onclick="scrollTikTok(1)" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#FAF6EE;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:2px 2px 0 #2B2547">❯</button>
+        <button type="button" aria-label="Geser video ke kiri" onclick="scrollTikTok(-1)" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#FAF6EE;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:2px 2px 0 #2B2547">❮</button>
+        <button type="button" aria-label="Geser video ke kanan" onclick="scrollTikTok(1)" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#FAF6EE;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:2px 2px 0 #2B2547">❯</button>
       </div>
     </div>
 
-    <!-- CAROUSEL TRACK -->
     <div id="tiktokCarousel" style="display:flex;gap:20px;overflow-x:auto;padding:12px 4px 24px;scroll-behavior:smooth" class="hide-scrollbar">
 
-      <!-- Card 1 -->
       <div class="tiktok-card">
         <a href="https://vt.tiktok.com/ZSpjWWytv/" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:3px solid #2B2547;box-shadow:5px 5px 0 #F5917B;background:#1E1B2E">
           <img src="assets/tiktok-1.jpg" alt="Video TikTok 1" style="width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)"></div>
-          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">TikTok VT</span></div>
+          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">Video VTuber</span></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
             <div style="width:50px;height:50px;border-radius:50%;background:#F5917B;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;color:#2B2547"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
           </div>
           <div style="position:absolute;bottom:14px;left:14px;right:14px;color:#fff">
             <div style="font-size:11px;font-weight:700;color:#DEF7A0;margin-bottom:4px">#Storytelling VO</div>
-            <div style="font-size:14px;font-weight:700;line-height:1.3">Ngonten Storytelling Pakai SmoothieTuber</div>
+            <div style="font-size:14px;font-weight:700;line-height:1.3">Ngonten Storytelling Pakai Smoothietuber</div>
           </div>
         </a>
       </div>
 
-      <!-- Card 2 -->
       <div class="tiktok-card">
         <a href="https://vt.tiktok.com/ZSpj7CgTB/" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:3px solid #2B2547;box-shadow:5px 5px 0 #F5917B;background:#1E1B2E">
           <img src="assets/tiktok-2.jpg" alt="Video TikTok 2" style="width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)"></div>
-          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">TikTok VT</span></div>
+          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">Video VTuber</span></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
             <div style="width:50px;height:50px;border-radius:50%;background:#F5917B;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;color:#2B2547"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
           </div>
@@ -468,44 +588,41 @@ a{color:inherit;text-decoration:none}
         </a>
       </div>
 
-      <!-- Card 3 -->
       <div class="tiktok-card">
         <a href="https://vt.tiktok.com/ZSpj7Ch8p/" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:3px solid #2B2547;box-shadow:5px 5px 0 #F5917B;background:#1E1B2E">
           <img src="assets/tiktok-3.jpg" alt="Video TikTok 3" style="width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)"></div>
-          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">TikTok VT</span></div>
+          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">Video VTuber</span></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
             <div style="width:50px;height:50px;border-radius:50%;background:#F5917B;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;color:#2B2547"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
           </div>
           <div style="position:absolute;bottom:14px;left:14px;right:14px;color:#fff">
             <div style="font-size:11px;font-weight:700;color:#DEF7A0;margin-bottom:4px">#Live Streaming</div>
-            <div style="font-size:14px;font-weight:700;line-height:1.3">Live Streaming Pakai SmoothieTuber</div>
+            <div style="font-size:14px;font-weight:700;line-height:1.3">Live Streaming Pakai Smoothietuber</div>
           </div>
         </a>
       </div>
 
-      <!-- Card 4 -->
       <div class="tiktok-card">
         <a href="https://vt.tiktok.com/ZSpj7XmBN/" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:3px solid #2B2547;box-shadow:5px 5px 0 #F5917B;background:#1E1B2E">
           <img src="assets/tiktok-4.jpg" alt="Video TikTok 4" style="width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)"></div>
-          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">TikTok VT</span></div>
+          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">Video VTuber</span></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
             <div style="width:50px;height:50px;border-radius:50%;background:#F5917B;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;color:#2B2547"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
           </div>
           <div style="position:absolute;bottom:14px;left:14px;right:14px;color:#fff">
             <div style="font-size:11px;font-weight:700;color:#DEF7A0;margin-bottom:4px">#Behind The Scene</div>
-            <div style="font-size:14px;font-weight:700;line-height:1.3">Hubungkan SmoothieTuber ke Kamera dan Langsung Take Konten</div>
+            <div style="font-size:14px;font-weight:700;line-height:1.3">Hubungkan Smoothietuber ke Kamera dan Langsung Take Konten</div>
           </div>
         </a>
       </div>
 
-      <!-- Card 5 -->
       <div class="tiktok-card">
         <a href="https://vt.tiktok.com/ZSpj7kCmB/" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:3px solid #2B2547;box-shadow:5px 5px 0 #F5917B;background:#1E1B2E">
           <img src="assets/tiktok-5.jpg" alt="Video TikTok 5" style="width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)"></div>
-          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">TikTok VT</span></div>
+          <div style="position:absolute;top:12px;left:12px"><span style="background:rgba(0,0,0,0.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px">Video VTuber</span></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
             <div style="width:50px;height:50px;border-radius:50%;background:#F5917B;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center;color:#2B2547"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
           </div>
@@ -529,10 +646,10 @@ a{color:inherit;text-decoration:none}
 
 <div style="padding:0 48px 160px" id="beta">
 <div class="reveal" style="max-width:1000px;margin:0 auto;background:#F7A9BA;border-radius:56px;padding:96px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px">
-<img src="assets/logo.png" alt="Logo SmoothieTuber" style="height:120px;width:auto;display:block">
-<h2 style="margin:0;font-family:'Fraunces',serif;font-size:44px;line-height:1.15;font-weight:700;max-width:640px">Yuk, cobain SmoothieTuber dan hidupkan avatarmu.</h2>
+<img src="assets/logo.png" alt="Logo Smoothietuber" style="height:120px;width:auto;display:block">
+<h2 style="margin:0;font-family:'Fraunces',serif;font-size:44px;line-height:1.15;font-weight:700;max-width:640px">Yuk, cobain Smoothietuber dan hidupkan avatarmu.</h2>
 <p style="margin:0;max-width:520px">Buka di browser, unggah avatarmu, lalu tampil di livestream atau rekam videonya. Tanpa instal, langsung bisa dicoba.</p>
-<a class="btn" style="background:#fff" href="https://lynk.id/ukiran_anin">Cobain sekarang</a>
+<a class="btn" style="background:#fff" href="https://lynk.id/ukiran_anin">Cek akses Smoothietuber di Lynk.id</a>
 </div>
 </div>
 
@@ -546,20 +663,21 @@ a{color:inherit;text-decoration:none}
 </div>
 </div>
 
-<div style="background:#A9BDF0;padding:96px 48px 48px">
+</main>
+<footer class="site-footer" style="background:#A9BDF0;padding:96px 48px 48px">
 <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:72px">
 <div style="display:flex;flex-wrap:wrap;gap:56px 72px">
 <div style="flex:2 1 320px;display:flex;flex-direction:column;gap:24px;max-width:420px">
-<span style="display:flex;align-items:center;gap:12px"><img src="assets/logo.png" alt="Logo SmoothieTuber" style="height:56px;width:auto;display:block"><img src="assets/wm.svg" alt="SmoothieTuber" style="height:34px;width:auto;display:block"></span>
+<span style="display:flex;align-items:center;gap:12px"><img src="assets/logo.png" alt="Logo Smoothietuber" style="height:56px;width:auto;display:block"><img src="assets/wm.svg" alt="Smoothietuber" style="height:34px;width:auto;display:block"></span>
 <p style="margin:0;font-size:16px">Avatar PNGTuber 2D yang hidup saat kamu bicara, langsung dari browser.</p>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:16px;font-size:16px"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:20px">Ikuti saya di sosial media</h3><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://www.instagram.com/ukiran_anin/" target="_blank" rel="noopener" aria-label="Instagram ukiran_anin" style="width:48px;height:48px;border-radius:50%;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.tiktok.com/@ukiran_anin" target="_blank" rel="noopener" aria-label="TikTok ukiran_anin" style="width:48px;height:48px;border-radius:50%;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 4c.4 2.4 2 3.9 4.6 4.1"/></svg></a><a href="https://ukiran-anin-portfolio.netlify.app/" target="_blank" rel="noopener" aria-label="Website portofolio" style="width:48px;height:48px;border-radius:50%;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></a><a href="https://www.linkedin.com/in/anindyaimas" target="_blank" rel="noopener" aria-label="LinkedIn Anindya Imas" style="width:48px;height:48px;border-radius:50%;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16"/><circle cx="8" cy="7.8" r=".6"/><path d="M12 16v-5.5"/><path d="M12 12.8c0-1.4 1-2.3 2.3-2.3s2.2.9 2.2 2.4V16"/></svg></a><a href="https://www.behance.net/anindyahastung" target="_blank" rel="noopener" aria-label="Behance anindyahastung" style="width:48px;height:48px;border-radius:50%;border:2px solid #2B2547;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2B2547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5v9.4h5a2.4 2.4 0 0 0 0-4.8h-5"/><path d="M3.5 11.1h4.4a2.3 2.3 0 0 0 0-4.6H3.5"/><path d="M14 6.5h6"/><path d="M14 12.2h6.5c0-1.8-1.3-3-3.2-3s-3.3 1.3-3.3 3.1 1.300 3.400 3.300 3.400c1.200 0 2.100-.5 2.600-1.300"/></svg></a></div></div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:16px;font-size:16px"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:20px">Bantuan</h3><a href="assets/SmoothieTuber-Manual-Book-Panduan-Lengkap-Publik.pdf" target="_blank" rel="noopener" style="border-bottom:1px solid transparent">Panduan lengkap (PDF)</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anindyaimash@gmail.com" target="_blank" rel="noopener" style="border-bottom:1px solid transparent">Contact me</a></div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:16px;font-size:16px"><h3 style="margin:0;font-family:'Fraunces',serif;font-size:20px">Tautan</h3><a href="https://lynk.id/ukiran_anin/7en7elvy17k6" target="_blank" rel="noopener" style="border-bottom:1px solid transparent">ArtVoice (Rate Card &amp; Invoice)</a><a href="#illustrator" style="border-bottom:1px solid transparent">Komisi avatar</a><a href="https://lynk.id/ukiran_anin" target="_blank" rel="noopener" style="border-bottom:1px solid transparent">Lynk.id</a></div>
 </div>
-<div style="border-top:1px solid rgba(43,37,71,.25);padding-top:32px;font-size:14px">&copy; 2026 SmoothieTuber. All rights reserved.</div>
+<div style="border-top:1px solid rgba(43,37,71,.25);padding-top:32px;font-size:14px">&copy; 2026 Smoothietuber. All rights reserved.</div>
 </div>
-</div>
+</footer>
 
 </div>
 </x-dc>
@@ -617,15 +735,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  const p = document.getElementById('polaroidBox');
-  if (p) {
-    setInterval(() => {
-      if (!p.matches(':hover') && !p.classList.contains('is-talking')) {
-        p.classList.add('is-talking');
-        setTimeout(() => { p.classList.remove('is-talking'); }, 800);
-      }
-    }, 4500);
-  }
 });
 
 function triggerTalking() {
@@ -636,7 +745,8 @@ function triggerTalking() {
 function scrollTikTok(direction) {
   const container = document.getElementById('tiktokCarousel');
   if (container) {
-    container.scrollBy({ left: 270 * direction, behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    container.scrollBy({ left: 270 * direction, behavior });
   }
 }
 </script>
@@ -663,15 +773,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  const p = document.getElementById('polaroidBox');
-  if (p) {
-    setInterval(() => {
-      if (!p.matches(':hover') && !p.classList.contains('is-talking')) {
-        p.classList.add('is-talking');
-        setTimeout(() => { p.classList.remove('is-talking'); }, 800);
-      }
-    }, 4500);
-  }
 });
 
 function triggerTalking() {
@@ -682,9 +783,402 @@ function triggerTalking() {
 function scrollTikTok(direction) {
   const container = document.getElementById('tiktokCarousel');
   if (container) {
-    container.scrollBy({ left: 270 * direction, behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    container.scrollBy({ left: 270 * direction, behavior });
   }
 }
+</script>
+
+<script>
+const textTranslations = {
+  "Fitur": { en: "Features", ja: "機能", zh: "功能" },
+  "Tampilan": { en: "Formats", ja: "画面サイズ", zh: "画面尺寸" },
+  "Cara kerja": { en: "How it works", ja: "使い方", zh: "使用方法" },
+  "Navigasi utama": { en: "Main navigation", ja: "メインナビゲーション", zh: "主导航" },
+  "Pilih bahasa: ID Indonesia, EN English, JA Japanese, ZH Chinese": {
+    en: "Choose a language: ID Indonesian, EN English, JA Japanese, ZH Chinese",
+    ja: "言語を選択：ID インドネシア語、EN 英語、JA 日本語、ZH 中国語",
+    zh: "选择语言：ID 印度尼西亚语、EN 英语、JA 日语、ZH 中文"
+  },
+  "Logo Smoothietuber": { en: "Smoothietuber logo", ja: "Smoothietuberのロゴ", zh: "Smoothietuber 标志" },
+  "2D PNGTuber Studio untuk HP, tablet, dan PC.": {
+    en: "A 2D PNGTuber studio for phones, tablets, and PCs.",
+    ja: "スマホ、タブレット、PCで使える2D PNGTuber Studio。",
+    zh: "适用于手机、平板和电脑的 2D PNGTuber Studio。"
+  },
+  "Bikin avatar bicara dan berekspresi tanpa ribet. Smoothietuber berjalan di browser, jadi kamu bisa mulai membuat konten faceless dari perangkat yang kamu pakai.": {
+    en: "Make your avatar talk and react, without the setup hassle. Smoothietuber runs in your browser, so you can create faceless content on the device you already use.",
+    ja: "面倒な設定なしで、アバターに話したり表情をつけたり。Smoothietuberはブラウザーで動くので、手持ちの端末から顔出しなしの動画を作れます。",
+    zh: "不用折腾复杂设置，就能让头像开口说话、做出表情。Smoothietuber 在浏览器中运行，用手边的设备就能制作不露脸内容。"
+  },
+  "Cek akses Smoothietuber di Lynk.id": {
+    en: "See how to get Smoothietuber on Lynk.id",
+    ja: "Lynk.idでSmoothietuberの利用方法を見る",
+    zh: "前往 Lynk.id 查看 Smoothietuber 的使用方式"
+  },
+  "Lihat cara pakainya": { en: "See how to use it", ja: "使い方を見る", zh: "查看使用方法" },
+  "Apa itu Smoothietuber?": { en: "What is Smoothietuber?", ja: "Smoothietuberとは？", zh: "Smoothietuber 是什么？" },
+  "PNGTuber 2D yang jalan langsung di browser.": {
+    en: "A 2D PNGTuber that runs right in your browser.",
+    ja: "ブラウザーですぐ使える2D PNGTuber。",
+    zh: "在浏览器中直接运行的 2D PNGTuber。"
+  },
+  "Smoothietuber adalah studio PNGTuber berbasis browser. Avatar 2D-mu bereaksi pada suara, sementara ekspresi bisa diganti dengan hotkeys.": {
+    en: "Smoothietuber is a browser-based PNGTuber studio. Your 2D avatar reacts to your voice, and you can switch expressions with hotkeys.",
+    ja: "Smoothietuberはブラウザーで使えるPNGTuber Studioです。2Dアバターが声に反応し、ホットキーで表情を切り替えられます。",
+    zh: "Smoothietuber 是一款浏览器版 PNGTuber Studio。2D 头像会跟随声音反应，也能用快捷键切换表情。"
+  },
+  "Pakai Smoothietuber di HP, tablet, atau PC tanpa memasang software tambahan. Pilih bahasa antarmuka yang paling nyaman: Indonesia, English, 日本語, atau 中文.": {
+    en: "Use Smoothietuber on your phone, tablet, or PC without installing extra software. Pick the interface language that feels right: Indonesian, English, Japanese, or Chinese.",
+    ja: "スマホ、タブレット、PCで使えて、ソフトのインストールも不要です。表示言語はインドネシア語、英語、日本語、中国語から選べます。",
+    zh: "手机、平板或电脑都能用，无需安装额外软件。界面语言可选印度尼西亚语、英语、日语或中文。"
+  },
+  "Tanpa instal": { en: "No installation", ja: "インストール不要", zh: "无需安装" },
+  "Tersedia Versi Mobile": { en: "Works on mobile", ja: "スマホでも使える", zh: "支持手机使用" },
+  "Ramah Editing di CapCut HP": { en: "Easy to edit in CapCut on your phone", ja: "スマホ版CapCutで編集しやすい", zh: "方便用手机版 CapCut 编辑" },
+  "Cocok untuk kreator faceless": { en: "Made for faceless creators", ja: "顔出しなしで活動する人に", zh: "适合不露脸创作者" },
+  "Fitur utama": { en: "Key features", ja: "主な機能", zh: "主要功能" },
+  "Fokus bikin konten, bukan utak-atik software.": {
+    en: "Spend your time making content, not fiddling with software.",
+    ja: "ソフトの設定に悩まず、コンテンツ作りに集中。",
+    zh: "把时间花在创作上，不用折腾软件设置。"
+  },
+  "HP, tablet, atau PC": { en: "Phone, tablet, or PC", ja: "スマホ、タブレット、PC", zh: "手机、平板或电脑" },
+  "Buka di browser perangkatmu dan mulai bikin konten tanpa memasang software tambahan.": {
+    en: "Open it in your device's browser and start creating, with no extra software to install.",
+    ja: "使っている端末のブラウザーを開けば、追加ソフトなしですぐに作り始められます。",
+    zh: "用设备上的浏览器打开即可开始创作，不必安装其他软件。"
+  },
+  "Ekspresi dan hotkeys": { en: "Expressions and hotkeys", ja: "表情とホットキー", zh: "表情与快捷键" },
+  "Atur ekspresi avatar, lalu ganti ekspresi dengan hotkeys saat bicara atau live.": {
+    en: "Set up your avatar's expressions, then switch between them with hotkeys while recording or live.",
+    ja: "アバターの表情を設定し、録画や配信中にホットキーで切り替えられます。",
+    zh: "设置头像表情后，在录制或直播时用快捷键切换。"
+  },
+  "Green Screen dan PiP": { en: "Green Screen and PiP", ja: "グリーンスクリーンとPiP", zh: "绿幕与 PiP" },
+  "Pilih mode Green Screen atau tampilkan avatar sebagai overlay picture-in-picture (PiP).": {
+    en: "Choose Green Screen mode or show your avatar as a picture-in-picture (PiP) overlay.",
+    ja: "グリーンスクリーンを使うか、アバターをピクチャーインピクチャー（PiP）で重ねて表示できます。",
+    zh: "可选择绿幕模式，或将头像以画中画（PiP）叠加显示。"
+  },
+  "Dukungan 4 bahasa": { en: "Four interface languages", ja: "4つの表示言語", zh: "支持四种界面语言" },
+  "Gunakan antarmuka dalam Bahasa Indonesia, English, 日本語, atau 中文.": {
+    en: "Use the interface in Indonesian, English, Japanese, or Chinese.",
+    ja: "インドネシア語、英語、日本語、中国語の画面表示に対応しています。",
+    zh: "界面支持印度尼西亚语、英语、日语和中文。"
+  },
+  "Fitur unggulan": { en: "More ways to create", ja: "いろいろな使い方", zh: "多种创作方式" },
+  "Rekam dengan caramu.": { en: "Record your way.", ja: "自分らしい方法で録画。", zh: "按自己的方式录制。" },
+  "Pakai background dari galeri, rekam bersama kamera, atau import audio MP3 atau WAV. Kamu tinggal fokus memainkan ekspresi.": {
+    en: "Choose a background from your gallery, record with your camera, or import an MP3 or WAV. Then focus on your avatar's expressions.",
+    ja: "ギャラリーの背景を使ったり、カメラと一緒に録画したり、MP3やWAVを読み込んだり。あとは表情を動かすだけ。",
+    zh: "从相册选择背景、配合摄像头录制，或导入 MP3、WAV 音频。专心控制头像表情就好。"
+  },
+  "Dengan background": { en: "With a background", ja: "背景を使う", zh: "添加背景" },
+  "Unggah foto atau gambar dari galerimu, lalu pasang sebagai latar belakang avatarmu.": {
+    en: "Upload a photo or image from your gallery and use it as your avatar's background.",
+    ja: "ギャラリーから写真や画像をアップロードして、アバターの背景に設定できます。",
+    zh: "从相册上传照片或图片，将它设为头像背景。"
+  },
+  "Dengan kamera": { en: "With your camera", ja: "カメラと一緒に", zh: "配合摄像头" },
+  "Rekam avatarmu bersama tampilan kamera dalam satu video.": {
+    en: "Record your avatar and camera view together in one video.",
+    ja: "アバターとカメラ映像を一つの動画にまとめて録画できます。",
+    zh: "将头像和摄像头画面录制在同一段视频中。"
+  },
+  "Dengan audio MP3 atau WAV": { en: "With MP3 or WAV audio", ja: "MP3・WAV音声を使う", zh: "使用 MP3 或 WAV 音频" },
+  "Import file MP3 atau WAV, lalu fokus main ekspresi dengan hotkeys saat suara diputar dan direkam.": {
+    en: "Import an MP3 or WAV, then use hotkeys to play your avatar's expressions as the audio records.",
+    ja: "MP3やWAVを読み込み、音声を再生・録音しながらホットキーで表情を切り替えられます。",
+    zh: "导入 MP3 或 WAV，在播放和录制音频时用快捷键控制头像表情。"
+  },
+  "Satu avatar, semua layar": { en: "One avatar, every screen", ja: "ひとつのアバターを、どの画面でも", zh: "一个头像，适配不同屏幕" },
+  "Tampil rapi di HP, monitor, dan feed.": {
+    en: "A neat fit for phones, monitors, and social feeds.",
+    ja: "スマホ、モニター、SNSのフィードに合わせて表示。",
+    zh: "在手机、显示器和社交动态中都能好好呈现。"
+  },
+  "HP, 9:16": { en: "Phone, 9:16", ja: "スマホ、9:16", zh: "手机，9:16" },
+  "Untuk TikTok, Reels, dan Shorts. Ramah editing di CapCut HP.": {
+    en: "For TikTok, Reels, and Shorts. Easy to edit in CapCut on your phone.",
+    ja: "TikTok、Reels、Shorts向け。スマホ版CapCutで編集しやすいサイズです。",
+    zh: "适合 TikTok、Reels 和 Shorts，也方便用手机版 CapCut 编辑。"
+  },
+  "Monitor, 16:9": { en: "Monitor, 16:9", ja: "モニター、16:9", zh: "显示器，16:9" },
+  "Untuk YouTube dan OBS.": { en: "For YouTube and OBS.", ja: "YouTubeやOBS向け。", zh: "适用于 YouTube 和 OBS。" },
+  "Feed, 1:1": { en: "Feed, 1:1", ja: "フィード、1:1", zh: "动态，1:1" },
+  "Untuk postingan persegi di feed.": { en: "For square posts in your feed.", ja: "正方形のフィード投稿向け。", zh: "适合发布正方形动态。" },
+  "Mulai pakai dalam 3 langkah.": { en: "Get started in three steps.", ja: "使い方は3ステップ。", zh: "三步就能开始使用。" },
+  "Buka link bio": { en: "Open the link in bio", ja: "プロフィールのリンクを開く", zh: "打开个人简介中的链接" },
+  "Cek informasi akses Smoothietuber lewat Lynk.id.": {
+    en: "Find out how to access Smoothietuber on Lynk.id.",
+    ja: "Lynk.idでSmoothietuberの利用方法を確認します。",
+    zh: "在 Lynk.id 查看 Smoothietuber 的使用方式。"
+  },
+  "Siapkan avatar": { en: "Set up your avatar", ja: "アバターを準備する", zh: "准备头像" },
+  "Masukkan gambar avatar, atur ekspresi dan hotkeys, lalu pilih Green Screen atau overlay PiP.": {
+    en: "Add your avatar image, set its expressions and hotkeys, then choose Green Screen or PiP overlay.",
+    ja: "アバター画像を入れ、表情とホットキーを設定したら、グリーンスクリーンかPiPを選びます。",
+    zh: "添加头像图片，设置表情和快捷键，再选择绿幕或 PiP 叠加模式。"
+  },
+  "Bicara dan mulai berkarya": { en: "Talk and create", ja: "話して、作り始めよう", zh: "开口说话，开始创作" },
+  "Nyalakan mikrofon, lalu gunakan avatar saat live atau merekam konten.": {
+    en: "Turn on your mic and use your avatar while streaming or recording.",
+    ja: "マイクをオンにして、配信や録画でアバターを使いましょう。",
+    zh: "打开麦克风，在直播或录制内容时使用头像。"
+  },
+  "FAQ": { en: "FAQ", ja: "よくある質問", zh: "常见问题" },
+  "Pertanyaan sebelum mulai": { en: "Before you get started", ja: "使い始める前に", zh: "开始前先了解" },
+  "Apakah Smoothietuber bisa dipakai di HP, tablet, dan PC?": {
+    en: "Can I use Smoothietuber on a phone, tablet, and PC?",
+    ja: "Smoothietuberはスマホ、タブレット、PCで使えますか？",
+    zh: "Smoothietuber 能在手机、平板和电脑上使用吗？"
+  },
+  "Ya. Buka Smoothietuber lewat browser di HP, tablet, atau PC.": {
+    en: "Yes. Open Smoothietuber in the browser on your phone, tablet, or PC.",
+    ja: "はい。スマホ、タブレット、PCのブラウザーから開けます。",
+    zh: "可以。在手机、平板或电脑的浏览器中打开 Smoothietuber 即可。"
+  },
+  "Perlu pengalaman bikin avatar atau animasi?": {
+    en: "Do I need experience with avatars or animation?",
+    ja: "アバターやアニメーションの経験は必要ですか？",
+    zh: "需要有制作头像或动画的经验吗？"
+  },
+  "Tidak perlu. Siapkan gambar avatar, unggah, lalu atur ekspresi dan hotkeys yang ingin dipakai.": {
+    en: "No. Upload an avatar image, then choose the expressions and hotkeys you want to use.",
+    ja: "必要ありません。アバター画像をアップロードして、使いたい表情とホットキーを設定するだけです。",
+    zh: "不需要。上传头像图片，再设置想用的表情和快捷键即可。"
+  },
+  "Apa bedanya Green Screen dan overlay PiP?": {
+    en: "What's the difference between Green Screen and PiP overlay?",
+    ja: "グリーンスクリーンとPiPオーバーレイの違いは？",
+    zh: "绿幕和 PiP 叠加有什么区别？"
+  },
+  "Green Screen menampilkan avatar di atas latar yang bisa dihilangkan saat editing. Overlay picture-in-picture (PiP) menempatkan avatar sebagai lapisan kecil di atas konten lain.": {
+    en: "Green Screen puts your avatar over a background you can remove while editing. Picture-in-picture (PiP) overlay places it in a small layer over other content.",
+    ja: "グリーンスクリーンでは、編集時に消せる背景の上にアバターを表示します。PiPオーバーレイでは、ほかの映像に小さく重ねて表示します。",
+    zh: "绿幕会在背景上显示头像，方便后期抠除。画中画（PiP）叠加则会把头像作为小窗口放在其他内容上方。"
+  },
+  "Bahasa apa saja yang tersedia?": { en: "Which languages are available?", ja: "どの言語に対応していますか？", zh: "支持哪些语言？" },
+  "Antarmuka tersedia dalam Bahasa Indonesia, English, 日本語, dan 中文.": {
+    en: "The interface is available in Indonesian, English, Japanese, and Chinese.",
+    ja: "画面表示はインドネシア語、英語、日本語、中国語に対応しています。",
+    zh: "界面支持印度尼西亚语、英语、日语和中文。"
+  },
+  "Desain avatar": { en: "Avatar design", ja: "アバターのデザイン", zh: "头像设计" },
+  "Bingung belum punya desain avatar?": {
+    en: "Need an avatar design?",
+    ja: "アバターのデザインで迷っている？",
+    zh: "还没有头像设计？"
+  },
+  "Komisi avatar ke salah satu illustrator di bawah ini, lalu hidupkan langsung di Smoothietuber.": {
+    en: "Commission an avatar from one of the illustrators below, then bring it to life in Smoothietuber.",
+    ja: "下のイラストレーターにアバター制作を依頼して、Smoothietuberで動かしてみましょう。",
+    zh: "可以委托下面的插画师绘制头像，再用 Smoothietuber 让它动起来。"
+  },
+  "Illustrator & 2D PNGTuber Creator": { en: "Illustrator and 2D PNGTuber creator", ja: "イラストレーター・2D PNGTuber制作者", zh: "插画师与 2D PNGTuber 创作者" },
+  "About the creator": { en: "About the creator", ja: "制作者について", zh: "关于创作者" },
+  "Halo, saya Anin (Ukiran Anin)!": { en: "Hi, I'm Anin (Ukiran Anin)!", ja: "こんにちは、Anin（Ukiran Anin）です！", zh: "你好，我是 Anin（Ukiran Anin）！" },
+  "Children's Book Illustrator & Voice Over Creator": {
+    en: "Children's book illustrator and voice-over creator",
+    ja: "児童書のイラストレーター・ナレーション制作者",
+    zh: "儿童绘本插画师与配音内容创作者"
+  },
+  "Saya suka bikin konten bercerita, tapi alergi banget tampil di depan kamera. Dulu saya capek sama aplikasi avatar yang berat, sering gagal instal, dan bikin laptop panas kayak kompor.": {
+    en: "I love making storytelling content, but I'm really camera-shy. Avatar apps used to be heavy, often failed to install, and made my laptop hot as a stove.",
+    ja: "物語を届けるコンテンツ作りが好きですが、カメラの前に出るのは苦手です。以前使っていたアバターアプリは重く、インストールに失敗したり、ノートPCがコンロみたいに熱くなったりして大変でした。",
+    zh: "我喜欢做故事类内容，但很不习惯面对镜头。以前的头像软件又笨重、安装常失败，还会让笔记本电脑烫得像炉子。"
+  },
+  "Smoothietuber lahir dari keresahan saya sendiri: pengen punya karakter yang geraknya lembut, estetik, dan hidup ngikutin suara. Cukup buka browser di PC atau HP, tanpa instal apa pun.": {
+    en: "Smoothietuber grew out of a problem I had myself: I wanted a character that moved smoothly and reacted to my voice. Just open it in a PC or phone browser, with nothing to install.",
+    ja: "Smoothietuberは、自分自身の悩みから生まれました。声に合わせて自然になめらかに動くキャラクターが欲しかったんです。PCやスマホのブラウザーで開くだけで、インストールはいりません。",
+    zh: "Smoothietuber 源于我自己的困扰：我想要一个动作自然、能跟着声音反应的角色。用电脑或手机打开浏览器就能用，不必安装任何东西。"
+  },
+  "Awalnya cuma buat saya pakai sendiri. Sekarang saya bagi buat kamu, sesama ilustrator dan kreator yang pengen karyanya lebih bernyawa.": {
+    en: "I first made it just for myself. Now I'm sharing it with fellow illustrators and creators who want to bring more life to their work.",
+    ja: "最初は自分だけで使うつもりでした。今は、作品にもっと命を吹き込みたいイラストレーターやクリエイターにも使ってもらえたらと思っています。",
+    zh: "一开始我只打算自己用。现在也想分享给插画师和创作者，让作品变得更有生命力。"
+  },
+  "Konten nyata dengan Smoothietuber": { en: "Smoothietuber in real videos", ja: "Smoothietuberを使った動画", zh: "看看 Smoothietuber 的实际效果" },
+  "Lihat aksinya langsung di TikTok @ukiran_anin": {
+    en: "See it in action on TikTok @ukiran_anin",
+    ja: "TikTokの@ukiran_aninで実際の動画を見る",
+    zh: "在 TikTok @ukiran_anin 查看实际效果"
+  },
+  "Avatar 2D bergerak dan bereaksi langsung mengikuti suara rekaman. Klik salah satu video di bawah untuk menonton langsung di TikTok!": {
+    en: "The 2D avatar moves and reacts to the recorded voice. Choose a video below to watch it on TikTok.",
+    ja: "2Dアバターが録音した声に合わせて動き、反応します。下の動画を選ぶとTikTokで視聴できます。",
+    zh: "2D 头像会跟随录制的声音动作和回应。点击下方视频即可前往 TikTok 观看。"
+  },
+  "Video VTuber": { en: "VTuber videos", ja: "VTuber動画", zh: "VTuber 视频" },
+  "#Storytelling VO": { en: "#Voice-over storytelling", ja: "#ナレーション付きストーリー", zh: "#配音讲故事" },
+  "Ngonten Storytelling Pakai Smoothietuber": {
+    en: "Make storytelling videos with Smoothietuber",
+    ja: "Smoothietuberでストーリー動画を作ろう",
+    zh: "用 Smoothietuber 制作讲故事视频"
+  },
+  "Bikin Konten Storytelling Lebih Hidup": {
+    en: "Bring storytelling videos to life",
+    ja: "ストーリー動画をもっと生き生きと",
+    zh: "让故事视频更生动"
+  },
+  "#Live Streaming": { en: "#Live streaming", ja: "#ライブ配信", zh: "#直播" },
+  "Live Streaming Pakai Smoothietuber": {
+    en: "Live stream with Smoothietuber",
+    ja: "Smoothietuberでライブ配信",
+    zh: "用 Smoothietuber 进行直播"
+  },
+  "#Behind The Scene": { en: "#Behind the scenes", ja: "#制作の舞台裏", zh: "#幕后花絮" },
+  "Hubungkan Smoothietuber ke Kamera dan Langsung Take Konten": {
+    en: "Pair Smoothietuber with your camera and start recording",
+    ja: "Smoothietuberとカメラを組み合わせて、すぐに撮影",
+    zh: "搭配摄像头使用 Smoothietuber，马上开始录制"
+  },
+  "#Voice Over": { en: "#Voice-over", ja: "#ナレーション", zh: "#配音" },
+  "Ekspresi Reaktif Mengikuti Suara": {
+    en: "Expressions that react to your voice",
+    ja: "声に反応する表情",
+    zh: "表情跟随声音变化"
+  },
+  "Geser ke samping untuk melihat seluruh video": {
+    en: "Swipe sideways to see all videos",
+    ja: "横にスワイプして動画をすべて見る",
+    zh: "向侧边滑动查看全部视频"
+  },
+  "Geser video ke kiri": { en: "Scroll videos left", ja: "動画を左へスクロール", zh: "向左滚动视频" },
+  "Geser video ke kanan": { en: "Scroll videos right", ja: "動画を右へスクロール", zh: "向右滚动视频" },
+  "Buka Profil TikTok @ukiran_anin →": {
+    en: "Visit @ukiran_anin on TikTok →",
+    ja: "TikTokの@ukiran_aninを見る →",
+    zh: "前往 TikTok 查看 @ukiran_anin →"
+  },
+  "Yuk, cobain Smoothietuber dan hidupkan avatarmu.": {
+    en: "Try Smoothietuber and bring your avatar to life.",
+    ja: "Smoothietuberでアバターを動かしてみよう。",
+    zh: "试试 Smoothietuber，让你的头像动起来。"
+  },
+  "Buka di browser, unggah avatarmu, lalu tampil di livestream atau rekam videonya. Tanpa instal, langsung bisa dicoba.": {
+    en: "Open it in your browser, upload an avatar, then use it on a livestream or in a recording. No installation needed.",
+    ja: "ブラウザーで開いてアバターをアップロードすれば、配信や動画撮影ですぐに使えます。インストールは不要です。",
+    zh: "在浏览器中上传头像，就能用于直播或视频录制。不用安装，马上试用。"
+  },
+  "PRODUK LAIN DARI UKIRAN ANIN": { en: "MORE FROM UKIRAN ANIN", ja: "UKIRAN ANINのほかのサービス", zh: "UKIRAN ANIN 的其他产品" },
+  "Kamu kreator? Bikin Rate Card, Kontrak & Invoice otomatis dalam hitungan detik dengan ArtVoice →": {
+    en: "Are you a creator? Make rate cards, contracts, and invoices in seconds with ArtVoice →",
+    ja: "クリエイター向け：ArtVoiceで料金表、契約書、請求書をすぐに作成 →",
+    zh: "你是创作者吗？用 ArtVoice 快速制作报价单、合同和发票 →"
+  },
+  "Cobain trial ArtVoice sekarang →": {
+    en: "Try ArtVoice →",
+    ja: "ArtVoiceを試してみる →",
+    zh: "试用 ArtVoice →"
+  },
+  "Avatar PNGTuber 2D yang hidup saat kamu bicara, langsung dari browser.": {
+    en: "A 2D PNGTuber avatar that comes alive when you speak, right in your browser.",
+    ja: "話すと動き出す2D PNGTuberアバターを、ブラウザーですぐに。",
+    zh: "在浏览器中使用会随你说话而动起来的 2D PNGTuber 头像。"
+  },
+  "Ikuti saya di sosial media": { en: "Follow me on social media", ja: "SNSをフォロー", zh: "关注我的社交账号" },
+  "Bantuan": { en: "Help", ja: "サポート", zh: "帮助" },
+  "Panduan lengkap (PDF)": { en: "Full guide (PDF)", ja: "詳しいガイド（PDF）", zh: "完整指南（PDF）" },
+  "Contact me": { en: "Contact me", ja: "お問い合わせ", zh: "联系我" },
+  "Tautan": { en: "Links", ja: "リンク", zh: "链接" },
+  "ArtVoice (Rate Card & Invoice)": { en: "ArtVoice (rate cards and invoices)", ja: "ArtVoice（料金表・請求書）", zh: "ArtVoice（报价单与发票）" },
+  "Komisi avatar": { en: "Avatar commissions", ja: "アバター制作依頼", zh: "头像委托" },
+  "Lynk.id": { en: "Lynk.id", ja: "Lynk.id", zh: "Lynk.id" },
+  "© 2026 Smoothietuber. All rights reserved.": {
+    en: "© 2026 Smoothietuber. All rights reserved.",
+    ja: "© 2026 Smoothietuber. 無断転載を禁じます。",
+    zh: "© 2026 Smoothietuber。保留所有权利。"
+  },
+  "Tampilan Smoothietuber di layar monitor": { en: "Smoothietuber on a monitor", ja: "モニターで使うSmoothietuber", zh: "显示器上的 Smoothietuber" },
+  "Tampilan Smoothietuber di layar HP": { en: "Smoothietuber on a phone", ja: "スマホで使うSmoothietuber", zh: "手机上的 Smoothietuber" },
+  "Ikon background": { en: "Background icon", ja: "背景アイコン", zh: "背景图标" },
+  "Ikon kamera": { en: "Camera icon", ja: "カメラアイコン", zh: "摄像头图标" },
+  "Ikon rekaman suara": { en: "Audio recording icon", ja: "音声録音アイコン", zh: "录音图标" },
+  "Smoothietuber di layar HP": { en: "Smoothietuber on a phone", ja: "スマホで使うSmoothietuber", zh: "手机上的 Smoothietuber" },
+  "Smoothietuber di layar monitor": { en: "Smoothietuber on a monitor", ja: "モニターで使うSmoothietuber", zh: "显示器上的 Smoothietuber" },
+  "Ilustrasi tampilan feed media sosial di HP": {
+    en: "Illustration of a social media feed on a phone",
+    ja: "スマホのSNSフィードのイラスト",
+    zh: "手机社交动态页面示意图"
+  },
+  "Avatar Smoothietuber dalam postingan feed": {
+    en: "Smoothietuber avatar in a feed post",
+    ja: "フィード投稿内のSmoothietuberアバター",
+    zh: "动态帖子中的 Smoothietuber 头像"
+  },
+  "Portfolio Komisi PNGTuber oleh MEO.OW": {
+    en: "PNGTuber commission portfolio by MEO.OW",
+    ja: "MEO.OWのPNGTuber制作ポートフォリオ",
+    zh: "MEO.OW 的 PNGTuber 委托作品集"
+  },
+  "Linktree MEO.OW": { en: "MEO.OW Linktree", ja: "MEO.OWのLinktree", zh: "MEO.OW 的 Linktree" },
+  "VGen MEO.OW": { en: "MEO.OW on VGen", ja: "MEO.OWのVGen", zh: "MEO.OW 的 VGen" },
+  "Logo VGen": { en: "VGen logo", ja: "VGenのロゴ", zh: "VGen 标志" },
+  "Instagram MEO.OW": { en: "MEO.OW on Instagram", ja: "MEO.OWのInstagram", zh: "MEO.OW 的 Instagram" },
+  "Portfolio Komisi PNGTuber oleh gutNaait": {
+    en: "PNGTuber commission portfolio by gutNaait",
+    ja: "gutNaaitのPNGTuber制作ポートフォリオ",
+    zh: "gutNaait 的 PNGTuber 委托作品集"
+  },
+  "TikTok gutNaait": { en: "gutNaait on TikTok", ja: "gutNaaitのTikTok", zh: "gutNaait 的 TikTok" },
+  "VGen gutNaait": { en: "gutNaait on VGen", ja: "gutNaaitのVGen", zh: "gutNaait 的 VGen" },
+  "WhatsApp gutNaait": { en: "gutNaait on WhatsApp", ja: "gutNaaitのWhatsApp", zh: "gutNaait 的 WhatsApp" },
+  "Logo WhatsApp": { en: "WhatsApp logo", ja: "WhatsAppのロゴ", zh: "WhatsApp 标志" },
+  "Ubah pose avatar Anin": { en: "Change Anin's avatar pose", ja: "Aninのアバターのポーズを切り替える", zh: "切换 Anin 头像的姿势" },
+  "Avatar Anin Menggambar": { en: "Anin's avatar drawing", ja: "絵を描くAninのアバター", zh: "正在画画的 Anin 头像" },
+  "Avatar Anin Berbicara": { en: "Anin's avatar speaking", ja: "話しているAninのアバター", zh: "正在说话的 Anin 头像" },
+  "Video TikTok 1": { en: "TikTok video 1", ja: "TikTok動画 1", zh: "TikTok 视频 1" },
+  "Video TikTok 2": { en: "TikTok video 2", ja: "TikTok動画 2", zh: "TikTok 视频 2" },
+  "Video TikTok 3": { en: "TikTok video 3", ja: "TikTok動画 3", zh: "TikTok 视频 3" },
+  "Video TikTok 4": { en: "TikTok video 4", ja: "TikTok動画 4", zh: "TikTok 视频 4" },
+  "Video TikTok 5": { en: "TikTok video 5", ja: "TikTok動画 5", zh: "TikTok 视频 5" },
+  "Instagram ukiran_anin": { en: "ukiran_anin on Instagram", ja: "ukiran_aninのInstagram", zh: "ukiran_anin 的 Instagram" },
+  "TikTok ukiran_anin": { en: "ukiran_anin on TikTok", ja: "ukiran_aninのTikTok", zh: "ukiran_anin 的 TikTok" },
+  "Website portofolio": { en: "Portfolio website", ja: "ポートフォリオサイト", zh: "作品集网站" },
+  "LinkedIn Anindya Imas": { en: "Anindya Imas on LinkedIn", ja: "Anindya ImasのLinkedIn", zh: "Anindya Imas 的 LinkedIn" },
+  "Behance anindyahastung": { en: "anindyahastung on Behance", ja: "anindyahastungのBehance", zh: "anindyahastung 的 Behance" }
+};
+
+const languageCodes = { id: "id", en: "en", ja: "ja", zh: "zh" };
+const supportedLanguages = new Set(Object.keys(languageCodes));
+const textNodes = [];
+const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (textWalker.nextNode()) {
+  const node = textWalker.currentNode;
+  const parent = node.parentElement;
+  if (!parent || parent.closest("script, style, select, svg")) continue;
+  const source = node.nodeValue.trim();
+  if (source) textNodes.push({ node, source, leading: node.nodeValue.match(/^\s*/)[0], trailing: node.nodeValue.match(/\s*$/)[0] });
+}
+
+const translatableAttributes = [];
+document.querySelectorAll("[alt], [aria-label], [title]").forEach((element) => {
+  ["alt", "aria-label", "title"].forEach((attribute) => {
+    const source = element.getAttribute(attribute);
+    if (source) translatableAttributes.push({ element, attribute, source });
+  });
+});
+
+function setLanguage(language, persist = false) {
+  const selectedLanguage = supportedLanguages.has(language) ? language : "id";
+  textNodes.forEach(({ node, source, leading, trailing }) => {
+    const translated = textTranslations[source]?.[selectedLanguage] || source;
+    node.nodeValue = leading + translated + trailing;
+  });
+  translatableAttributes.forEach(({ element, attribute, source }) => {
+    element.setAttribute(attribute, textTranslations[source]?.[selectedLanguage] || source);
+  });
+  document.documentElement.lang = languageCodes[selectedLanguage];
+  document.getElementById("languageSwitcher").value = selectedLanguage;
+  if (persist) window.localStorage.setItem("smoothietuber-language", selectedLanguage);
+}
+
+const languageSwitcher = document.getElementById("languageSwitcher");
+languageSwitcher.addEventListener("change", (event) => setLanguage(event.currentTarget.value, true));
+const savedLanguage = window.localStorage.getItem("smoothietuber-language");
+setLanguage(savedLanguage || "id");
 </script>
 
 </body>
